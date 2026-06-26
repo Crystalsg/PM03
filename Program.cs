@@ -153,11 +153,45 @@ static void RunVariant(int n)
             }
         case 5:
             {
-                var s = new Variant05_HotelBad();
+                var hotel = new Variant05_HotelBad();
                 var room = new Variant05_Room { N = 101, T = "standard", P = 3000 };
-                Console.WriteLine($"Book: {s.Book(room, "Anna", DateTime.Today, DateTime.Today.AddDays(3))}");
+
+                Console.WriteLine("Тест 1:");
+                var from1 = new DateTime(2026, 6, 1);
+                var to1 = new DateTime(2026, 6, 4);
+                var result1 = hotel.Book(room, "Anna", from1, to1);
+                Console.WriteLine($"  Вход: комната 101, гость Anna, {from1:yyyy-MM-dd} – {to1:yyyy-MM-dd}");
+                Console.WriteLine($"  Ожидаемый результат: Успешное бронирование");
+                Console.WriteLine($"  Фактический результат: {result1}\n");
+
+                Console.WriteLine("Тест 2:");
+                var from2 = new DateTime(2026, 6, 2);
+                var to2 = new DateTime(2026, 6, 5);
+                var result2 = hotel.Book(room, "Peter", from2, to2);
+                Console.WriteLine($"  Вход: та же комната, гость Peter, {from2:yyyy-MM-dd} – {to2:yyyy-MM-dd}");
+                Console.WriteLine($"  Ожидаемый результат: Ошибка: \"Номер занят\"");
+                Console.WriteLine($"  Фактический результат: {result2}\n");
+
+                Console.WriteLine("Тест 3:");
+                var from3 = new DateTime(2026, 6, 4);
+                var to3 = new DateTime(2026, 6, 1);
+                var result3 = hotel.Book(room, "John", from3, to3);
+                Console.WriteLine($"  Вход: комната 101, гость John, {from3:yyyy-MM-dd} – {to3:yyyy-MM-dd}");
+                Console.WriteLine($"  Ожидаемый результат: Ошибка валидации (выезд раньше заезда)");
+                Console.WriteLine($"  Фактический результат: {result3}\n");
+
+                Console.WriteLine("Тест 4:");
+                var from4 = new DateTime(2026, 6, 10);
+                var to4 = new DateTime(2026, 6, 13);
+                var result4 = hotel.Book(room, "", from4, to4);
+                Console.WriteLine($"  Вход: комната 101, гость \"\", {from4:yyyy-MM-dd} – {to4:yyyy-MM-dd}");
+                Console.WriteLine($"  Ожидаемый результат: Ошибка: \"Имя гостя не указано\"");
+                Console.WriteLine($"  Фактический результат: {result4}\n");
+
+                Console.WriteLine("ТЕСТЫ ЗАВЕРШЕНЫ");
                 break;
             }
+
         case 6:
             {
                 var s = new Variant06_RentalBad();
